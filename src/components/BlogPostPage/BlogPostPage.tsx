@@ -2,7 +2,7 @@ import ReactMarkdown from 'react-markdown';
 import hljs from 'highlight.js/lib/core';
 import typescript from 'highlight.js/lib/languages/typescript';
 import python from 'highlight.js/lib/languages/python';
-import 'highlight.js/styles/github.css';
+import 'highlight.js/styles/github-dark.css';
 import { useEffect } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { findPostBySlug, getReadingTime } from '../../blog-utils';
@@ -38,30 +38,30 @@ function BlogPostPage() {
 
   return (
     <article
-      className="blog-post mx-auto max-w-3xl pb-8 text-primary-white"
+      className="mx-auto max-w-2xl py-4 font-grotesk text-primary-white"
       id="post-page"
     >
-      <header className="mb-10 space-y-3 border-b border-white/10 pb-8">
-        <h1 className="border-l-2 border-accent-purple pl-4 text-3xl font-semibold tracking-tight text-primary-white sm:text-4xl">
+      <header>
+        <h1 className="text-3xl leading-[1.12] font-semibold tracking-tight text-balance sm:text-[42px]">
           {blogPost.title}
         </h1>
-        <p className="pl-[calc(0.5rem+2px)] text-sm text-text-grey">
-          {blogPost.created_date}{' '}
-          <span className="text-text-grey/60">&middot;</span> {readingTime} min
-          read
+        <p className="mt-4 text-text-grey">
+          {blogPost.created_date}, {readingTime} min read
         </p>
       </header>
 
-      <div className="blog-post-prose prose prose-lg prose-invert max-w-none leading-relaxed prose-headings:scroll-mt-20 prose-a:text-accent-purple prose-a:no-underline hover:prose-a:underline">
+      <div className="blog-post-prose prose prose-lg mt-10 max-w-none leading-relaxed prose-invert prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-primary-white prose-h2:mt-12 prose-h2:mb-4 prose-h2:text-[26px] prose-a:text-primary-white prose-a:decoration-violet-400 prose-a:decoration-2 prose-a:underline-offset-4 hover:prose-a:text-violet-400 prose-li:marker:text-text-grey">
         <ReactMarkdown>{blogPost.content}</ReactMarkdown>
       </div>
 
-      <Link
-        to="/blog"
-        className="mt-12 inline-flex items-center gap-1 text-sm tracking-wide text-text-grey hover:text-accent-purple"
-      >
-        <span aria-hidden>←</span> back to blog
-      </Link>
+      <footer className="mt-14 border-t border-white/10 pt-6">
+        <Link
+          to="/blog"
+          className="text-text-grey underline decoration-white/25 underline-offset-4 hover:text-violet-400"
+        >
+          All posts
+        </Link>
+      </footer>
     </article>
   );
 }
