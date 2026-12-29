@@ -33,8 +33,9 @@ function Header() {
           Sydney, Australia
         </p>
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty">
-          I build tooling that cuts operational toil and improves observability.
-          Before IAG, I worked on Confluence at Atlassian.
+          I'm a software developer who specialises in service reliability. I
+          particularly enjoy observability and toil elimination: hunting down
+          boring, repetitive work with no enduring value and automating it away.
         </p>
         <ul className="mt-7 flex flex-wrap gap-x-7 gap-y-3">
           {LINKS.map(({ label, href, icon }) => (
