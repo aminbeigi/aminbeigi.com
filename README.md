@@ -116,7 +116,7 @@ For local deploys and action development, see the [deploy-to-s3](https://github.
 ## Contributions
 
 Contributions are always welcome!  
-Just make a [pull request](../../pulls).
+Just make a [pull request](../../pulls) using this project's [PR template](.github/pull_request_template.md).
 
 ## Authors
 
