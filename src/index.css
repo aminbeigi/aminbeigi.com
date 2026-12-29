@@ -22,13 +22,26 @@ body {
   border-radius: 0.5rem;
   border: 1px solid rgb(255 255 255 / 0.12) !important;
   padding: 1rem 1.25rem;
-  background-color: #fff !important;
+  background-color: #141416 !important;
 }
 
 #post-page .blog-post-prose pre code {
   border: none !important;
   padding: 0 !important;
   background-color: transparent !important;
+}
+
+#post-page .blog-post-prose :not(pre) > code {
+  border-radius: 0.3rem;
+  padding: 0.12em 0.38em;
+  background-color: rgb(255 255 255 / 0.09);
+  font-weight: 500;
+}
+
+/* The typography plugin puts backticks around inline code */
+#post-page .blog-post-prose code::before,
+#post-page .blog-post-prose code::after {
+  content: none;
 }
 
 /* Hide scrollbar for Webkit browsers (Chrome, Safari, etc.) */

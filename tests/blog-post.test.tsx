@@ -32,7 +32,7 @@ describe('Blog Post Page', () => {
     expect(screen.getByText('My First Post')).toBeInTheDocument();
     expect(screen.getByText(/2024-01-01/)).toBeInTheDocument();
     expect(screen.getByText(/1 min read/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /back to blog/i })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'All posts' })).toHaveAttribute(
       'href',
       '/blog'
     );
