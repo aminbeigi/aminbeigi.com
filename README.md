@@ -72,6 +72,19 @@ npm run format:check
 
 `lint:fix` and `format` apply changes locally. `format:check` and `lint` (without `:fix`) only report issues—the same checks run in CI.
 
+## Branch Naming
+
+Branch off `main` using `<type>/<short-description>`, in lowercase kebab-case:
+
+| Type       | Use for                              | Example                      |
+| ---------- | ------------------------------------ | ---------------------------- |
+| `feat`     | New features                         | `feat/dark-mode`             |
+| `fix`      | Bug fixes                            | `fix/mobile-navbar`          |
+| `content`  | Blog posts and site copy             | `content/python-walrus-post` |
+| `refactor` | Code changes with no behavior change | `refactor/blog-loader`       |
+| `docs`     | README and other documentation       | `docs/setup-steps`           |
+| `chore`    | Dependencies, tooling, tests, and CI | `chore/update-packages`      |
+
 ## Deployment
 
 On pushes to `main`, the [CI pipeline](.github/workflows/pipeline.yml) builds the site and deploys it with the [deploy-to-s3](https://github.com/aminbeigi/deploy-to-s3) GitHub Action (`aminbeigi/deploy-to-s3@main`). The action uploads `dist/` to S3 and invalidates the CloudFront distribution.
