@@ -2,32 +2,13 @@ import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { MemoryRouter } from 'react-router-dom';
-import { Routes, Route } from 'react-router-dom';
-import HomePage from '../src/components/HomePage/HomePage';
-import BlogIndexPage from '../src/components/BlogIndexPage/BlogIndexPage';
-import NotFoundPage from '../src/components/NotFoundPage/NotFoundPage';
-import Layout from '../src/components/Layout/Layout';
-import BlogPostPage from '../src/components/BlogPostPage/BlogPostPage';
-
-// Create a test router component similar to App but without BrowserRouter
-function TestApp() {
-  return (
-    <Routes>
-      <Route path="/" element={<Layout />}>
-        <Route index element={<HomePage />} />
-        <Route path="/blog" element={<BlogIndexPage />} />
-        <Route path="/blog/:slug" element={<BlogPostPage />} />
-        <Route path="*" element={<NotFoundPage />} />
-      </Route>
-    </Routes>
-  );
-}
+import AppRoutes from '../src/AppRoutes';
 
 describe('Homepage Integration', () => {
   it('renders the homepage without crashing and displays core content', async () => {
     render(
       <MemoryRouter initialEntries={['/']}>
-        <TestApp />
+        <AppRoutes />
       </MemoryRouter>
     );
 
