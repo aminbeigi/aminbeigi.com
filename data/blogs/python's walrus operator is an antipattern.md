@@ -3,7 +3,7 @@ title: Python's Walrus Operator Is an Antipattern
 date: 2026-05-22
 ---
 
-I was reading some low-level Python networking code and stumbled across the walrus operator `:=` . It was introduced in Python 3.8 and lets you assign a value inside an expression.
+I was reading some low-level Python networking code and stumbled across the walrus operator `:=`. It was introduced in Python 3.8 and lets you assign a value inside an expression.
 
 According to the Python documentation, it is known as "the walrus operator" because it looks like the eyes and tusks of a walrus (incredible naming btw).
 
