@@ -25,9 +25,6 @@ describe('Homepage Integration', () => {
     expect(intro.getByRole('link', { name: 'LinkedIn' })).toBeInTheDocument();
     expect(intro.getByRole('link', { name: 'Email' })).toBeInTheDocument();
 
-    // Check the social links at the bottom are still rendered
-    expect(screen.getByRole('link', { name: 'Mail' })).toBeInTheDocument();
-
     // Check navigation is present
     expect(screen.getByRole('navigation')).toBeInTheDocument();
 
@@ -35,13 +32,17 @@ describe('Homepage Integration', () => {
     expect(
       screen.getByRole('heading', { name: /^work$/i })
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole('heading', { name: /^blog$/i })
-    ).toBeInTheDocument();
 
-    expect(
-      screen.getByRole('link', { name: /all posts/i })
-    ).toBeInTheDocument();
+    // Check the goose signs off with a way to keep going
+    expect(screen.getByRole('img', { name: 'A goose' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Read the blog' })).toHaveAttribute(
+      'href',
+      '/blog'
+    );
+    expect(screen.getByRole('link', { name: 'Say hello' })).toHaveAttribute(
+      'href',
+      'mailto:me@aminbeigi.com'
+    );
 
     // Check that page content is displayed (not showing error states)
     expect(screen.queryByText(/404/i)).not.toBeInTheDocument();

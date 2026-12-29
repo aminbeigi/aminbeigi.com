@@ -1,17 +1,13 @@
 import Header from './Header';
-import Blog from './Blog';
-import SocialLinks from './SocialLinks';
 import Work from './Work';
+import GooseFooter from './GooseFooter';
 
 function HomePage() {
   return (
-    <main className="text-primary-white pb-8 space-y-12">
+    <main className="space-y-12 text-primary-white">
       <Header />
       <Work />
-      <section className="pt-4">
-        <Blog />
-      </section>
-      <SocialLinks />
+      <GooseFooter />
     </main>
   );
 }
