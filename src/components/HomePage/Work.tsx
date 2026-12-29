@@ -18,8 +18,7 @@ const JOBS: TJob[] = [
     company: 'IAG',
     logo: iagLogo,
     startYear: 2025,
-    description:
-      'Building tooling to reduce operational toil and improve observability for major insurance brands such as CGU.',
+    description: 'Toil reduction and observability for brands like CGU',
   },
   {
     role: 'Software Engineer',
@@ -27,7 +26,7 @@ const JOBS: TJob[] = [
     logo: atlassianLogo,
     startYear: 2023,
     endYear: 2024,
-    description: 'Developed collaborative editing in the Confluence editor.',
+    description: 'Collaborative editing in Confluence',
   },
   {
     role: 'Intern',
@@ -35,7 +34,7 @@ const JOBS: TJob[] = [
     logo: atlassianLogo,
     startYear: 2021,
     endYear: 2022,
-    description: 'Built tooling to improve performance in the Jira backend.',
+    description: 'Performance tooling for Jira',
   },
 ];
 
@@ -117,7 +116,7 @@ function Work() {
                       {job.company}, {job.startYear} to{' '}
                       {job.endYear ?? 'present'}
                     </p>
-                    <p className="mt-1 leading-normal text-text-grey">
+                    <p className="mt-1 leading-normal text-balance text-text-grey">
                       {job.description}
                     </p>
                   </div>
