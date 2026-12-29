@@ -18,7 +18,7 @@ function Header() {
         </div>
       </div>
 
-      <p className="text-primary-white">
+      <p className="max-w-3xl text-primary-white">
         a{' '}
         <span className="text-accent-purple font-medium">
           software engineer

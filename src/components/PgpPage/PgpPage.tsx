@@ -2,7 +2,7 @@ import pgpKey from '../../assets/pgp_public_key.txt?raw';
 
 function PgpPage() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-8 pb-8">
+    <div className="mx-auto w-full max-w-3xl pb-8">
       <p className="text-sm sm:text-base leading-relaxed text-zinc-200">
         here is my PGP public key. for top-secret messages, use it to encrypt
         your note before sending it to me.
