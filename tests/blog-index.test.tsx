@@ -9,7 +9,7 @@ const MOCK_BLOGS = [
     id: 0,
     title: 'My First Post',
     created_date: '2024-01-01',
-    content: 'Hello world',
+    content: 'Hello [world](https://example.com)\n\n## Summary\n\nThe end',
     slug: 'my-first-post',
   },
   {
@@ -25,22 +25,34 @@ vi.mock('../src/blog-utils', () => ({
   getBlogPosts: () => MOCK_BLOGS,
   findPostBySlug: (slug: string) =>
     MOCK_BLOGS.find((p) => p.slug === slug) ?? null,
-  getReadingTime: () => 1,
+  getReadingTime: () => 4,
 }));
 
 describe('Blog Index Page', () => {
-  it('renders blog post listings after loading', () => {
+  it('lists each post with its date, reading time and a preview', () => {
     render(
       <MemoryRouter initialEntries={['/blog']}>
         <AppRoutes />
       </MemoryRouter>
     );
 
-    expect(screen.getByText('My First Post')).toBeInTheDocument();
-    expect(screen.getByText('Second Post')).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Blog' })
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'My First Post' })).toHaveAttribute(
+      'href',
+      '/blog/my-first-post'
+    );
+    expect(screen.getByRole('link', { name: 'Second Post' })).toHaveAttribute(
+      'href',
+      '/blog/second-post'
+    );
 
-    expect(screen.getByText(/2024-01-01/)).toBeInTheDocument();
-    expect(screen.getByText(/2024-02-01/)).toBeInTheDocument();
+    expect(screen.getByText('2024-01-01 · 4 min read')).toBeInTheDocument();
+    expect(screen.getByText('2024-02-01 · 4 min read')).toBeInTheDocument();
+
+    // The preview is plain text, without the post's headings
+    expect(screen.getByText('Hello world The end')).toBeInTheDocument();
 
     expect(screen.getByRole('navigation')).toBeInTheDocument();
 
