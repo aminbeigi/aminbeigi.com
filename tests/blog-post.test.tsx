@@ -2,12 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { MemoryRouter } from 'react-router-dom';
-import { Routes, Route } from 'react-router-dom';
-import HomePage from '../src/components/HomePage/HomePage';
-import BlogIndexPage from '../src/components/BlogIndexPage/BlogIndexPage';
-import NotFoundPage from '../src/components/NotFoundPage/NotFoundPage';
-import Layout from '../src/components/Layout/Layout';
-import BlogPostPage from '../src/components/BlogPostPage/BlogPostPage';
+import AppRoutes from '../src/AppRoutes';
 
 const MOCK_BLOGS = [
   {
@@ -26,24 +21,11 @@ vi.mock('../src/blog-utils', () => ({
   getReadingTime: () => 1,
 }));
 
-function TestApp() {
-  return (
-    <Routes>
-      <Route path="/" element={<Layout />}>
-        <Route index element={<HomePage />} />
-        <Route path="/blog" element={<BlogIndexPage />} />
-        <Route path="/blog/:slug" element={<BlogPostPage />} />
-        <Route path="*" element={<NotFoundPage />} />
-      </Route>
-    </Routes>
-  );
-}
-
 describe('Blog Post Page', () => {
   it('renders a blog post with title, date, and content', () => {
     render(
       <MemoryRouter initialEntries={['/blog/my-first-post']}>
-        <TestApp />
+        <AppRoutes />
       </MemoryRouter>
     );
 
@@ -59,5 +41,17 @@ describe('Blog Post Page', () => {
     expect(screen.getByRole('navigation')).toBeInTheDocument();
 
     expect(screen.queryByText(/404/i)).not.toBeInTheDocument();
+  });
+
+  it('redirects an unknown blog post to the blog list', async () => {
+    render(
+      <MemoryRouter initialEntries={['/blog/does-not-exist']}>
+        <AppRoutes />
+      </MemoryRouter>
+    );
+
+    expect(
+      await screen.findByRole('link', { name: 'My First Post' })
+    ).toHaveAttribute('href', '/blog/my-first-post');
   });
 });

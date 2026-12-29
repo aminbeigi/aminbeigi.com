@@ -2,12 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { MemoryRouter } from 'react-router-dom';
-import { Routes, Route } from 'react-router-dom';
-import HomePage from '../src/components/HomePage/HomePage';
-import BlogIndexPage from '../src/components/BlogIndexPage/BlogIndexPage';
-import NotFoundPage from '../src/components/NotFoundPage/NotFoundPage';
-import Layout from '../src/components/Layout/Layout';
-import BlogPostPage from '../src/components/BlogPostPage/BlogPostPage';
+import AppRoutes from '../src/AppRoutes';
 
 const MOCK_BLOGS = [
   {
@@ -33,24 +28,11 @@ vi.mock('../src/blog-utils', () => ({
   getReadingTime: () => 1,
 }));
 
-function TestApp() {
-  return (
-    <Routes>
-      <Route path="/" element={<Layout />}>
-        <Route index element={<HomePage />} />
-        <Route path="/blog" element={<BlogIndexPage />} />
-        <Route path="/blog/:slug" element={<BlogPostPage />} />
-        <Route path="*" element={<NotFoundPage />} />
-      </Route>
-    </Routes>
-  );
-}
-
 describe('Blog Index Page', () => {
   it('renders blog post listings after loading', () => {
     render(
       <MemoryRouter initialEntries={['/blog']}>
-        <TestApp />
+        <AppRoutes />
       </MemoryRouter>
     );
 
