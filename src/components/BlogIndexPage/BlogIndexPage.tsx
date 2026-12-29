@@ -52,7 +52,7 @@ function BlogIndexPage() {
   const blogPosts = getBlogPosts();
 
   return (
-    <div className="text-primary-white px-8 pb-8">
+    <div className="mx-auto max-w-3xl text-primary-white pb-8">
       <div>
         {blogPosts.map((blogPost: TBlogPost) => (
           <Post
