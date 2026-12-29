@@ -1,43 +1,28 @@
 import { Link, useLocation } from 'react-router-dom';
 
 function NavBar() {
-  const location = useLocation();
+  const { pathname } = useLocation();
 
-  const navLinks = [
-    { path: '/', label: 'home', isActive: location.pathname === '/' },
-    {
-      path: '/blog',
-      label: 'blog',
-      isActive: location.pathname.includes('/blog'),
-    },
-    {
-      path: '/pgp-key',
-      label: 'pgp',
-      isActive: location.pathname === '/pgp-key',
-    },
+  const links = [
+    { to: '/', label: 'Home', isActive: pathname === '/' },
+    { to: '/blog', label: 'Blog', isActive: pathname.startsWith('/blog') },
+    { to: '/pgp-key', label: 'PGP', isActive: pathname === '/pgp-key' },
   ];
-
-  const getLinkClassName = (isActive: boolean) => {
-    const baseClasses =
-      'hover:underline decoration-2 underline-offset-7 transition-colors';
-    const activeClasses =
-      'text-accent-purple underline decoration-2 underline-offset-4';
-    const inactiveClasses = 'text-text-grey hover:text-accent-purple';
-
-    return `${baseClasses} ${isActive ? activeClasses : inactiveClasses}`;
-  };
 
   return (
     <nav
-      className="flex justify-center space-x-12 text-xl"
-      role="navigation"
+      className="sticky top-4 z-10 mx-auto flex w-fit gap-1 rounded-full border border-white/10 bg-zinc-900/80 p-1.5 font-grotesk backdrop-blur"
       aria-label="Main navigation"
     >
-      {navLinks.map(({ path, label, isActive }) => (
+      {links.map(({ to, label, isActive }) => (
         <Link
-          key={path}
-          to={path}
-          className={getLinkClassName(isActive)}
+          key={to}
+          to={to}
+          className={`rounded-full px-5 py-1.5 transition-colors ${
+            isActive
+              ? 'bg-primary-white font-medium text-background-black'
+              : 'text-text-grey hover:text-primary-white'
+          }`}
           aria-current={isActive ? 'page' : undefined}
         >
           {label}
