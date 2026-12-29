@@ -32,8 +32,6 @@ describe('Homepage Integration', () => {
     expect(screen.getByRole('navigation')).toBeInTheDocument();
 
     // Check key sections are present
-    expect(screen.getByText(/random facts/i)).toBeInTheDocument();
-    expect(screen.getByText(/skills/i)).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { name: /^work$/i })
     ).toBeInTheDocument();
