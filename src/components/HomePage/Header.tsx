@@ -1,33 +1,72 @@
-import { FiMapPin, FiBriefcase } from 'react-icons/fi';
+import { FiGithub, FiLinkedin, FiMail, FiMapPin } from 'react-icons/fi';
+import PageLoadTrace, { PageLoadSummary } from './PageLoadTrace';
+import { usePageLoad } from './usePageLoad';
+
+const LINKS = [
+  {
+    label: 'GitHub',
+    href: 'https://www.github.com/aminbeigi',
+    icon: <FiGithub />,
+  },
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/amin-beigi',
+    icon: <FiLinkedin />,
+  },
+  { label: 'Email', href: 'mailto:me@aminbeigi.com', icon: <FiMail /> },
+];
 
 function Header() {
+  const pageLoad = usePageLoad();
+
   return (
-    <header>
-      <h1 className="text-3xl pb-2">amin beigi</h1>
-      <div className="flex flex-col space-y-1 mb-4">
-        <div className="flex items-center space-x-2 text-text-grey">
-          <FiMapPin className="text-accent-purple" aria-label="Location" />
-          <span>sydney, australia</span>
-        </div>
-        <div className="flex items-center space-x-2 text-text-grey">
-          <FiBriefcase
-            className="text-accent-purple"
-            aria-label="Current workplace"
-          />
-          <span>insurance australia group (iag)</span>
+    <header className="flex items-start justify-between gap-16 py-4 font-grotesk">
+      <div>
+        <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
+          Amin Beigi
+        </h1>
+        <p className="mt-3 text-2xl leading-tight font-medium text-violet-400 sm:text-[28px]">
+          Site Reliability Engineer at IAG
+        </p>
+        <p className="mt-3 flex items-center gap-2 text-lg text-text-grey">
+          <FiMapPin aria-hidden />
+          Sydney, Australia
+        </p>
+        <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty">
+          I build tooling that cuts operational toil and improves observability.
+          Before IAG, I worked on Confluence at Atlassian.
+        </p>
+        <ul className="mt-7 flex flex-wrap gap-x-7 gap-y-3">
+          {LINKS.map(({ label, href, icon }) => (
+            <li key={label}>
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-2 hover:text-violet-400"
+              >
+                <span
+                  aria-hidden
+                  className="text-text-grey group-hover:text-violet-400"
+                >
+                  {icon}
+                </span>
+                <span className="underline decoration-white/25 underline-offset-4">
+                  {label}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-6 lg:hidden">
+          <PageLoadSummary {...pageLoad} />
         </div>
       </div>
 
-      <p className="max-w-3xl text-primary-white">
-        a{' '}
-        <span className="text-accent-purple font-medium">
-          software engineer
-        </span>{' '}
-        with a focus on building and managing scalable and reliable systems.
-        experienced in applying software engineering principles to
-        infrastructure. i enjoy automating anything and everything. i have a
-        strong interest in computer networking.
-      </p>
+      {/* On small screens the full trace would push the work section down */}
+      <div className="hidden w-[400px] shrink-0 lg:block">
+        <PageLoadTrace {...pageLoad} />
+      </div>
     </header>
   );
 }

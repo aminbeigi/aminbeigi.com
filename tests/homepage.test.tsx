@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { MemoryRouter } from 'react-router-dom';
 import AppRoutes from '../src/AppRoutes';
@@ -12,17 +12,21 @@ describe('Homepage Integration', () => {
       </MemoryRouter>
     );
 
-    // Check main heading
-    expect(screen.getByText('amin beigi')).toBeInTheDocument();
+    // Check the intro says who, what and where
+    const name = screen.getByRole('heading', { level: 1, name: 'Amin Beigi' });
+    const intro = within(name.closest('header')!);
+    expect(
+      intro.getByText('Site Reliability Engineer at IAG')
+    ).toBeInTheDocument();
+    expect(intro.getByText('Sydney, Australia')).toBeInTheDocument();
 
-    // Check location and job info
-    expect(screen.getByText(/sydney, australia/i)).toBeInTheDocument();
-    expect(screen.getByText(/insurance australia group/i)).toBeInTheDocument();
+    // Check the intro has contact links
+    expect(intro.getByRole('link', { name: 'GitHub' })).toBeInTheDocument();
+    expect(intro.getByRole('link', { name: 'LinkedIn' })).toBeInTheDocument();
+    expect(intro.getByRole('link', { name: 'Email' })).toBeInTheDocument();
 
-    // Check social links are rendered
-    expect(screen.getByRole('link', { name: /github/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /linkedin/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /^mail$/i })).toBeInTheDocument();
+    // Check the social links at the bottom are still rendered
+    expect(screen.getByRole('link', { name: 'Mail' })).toBeInTheDocument();
 
     // Check navigation is present
     expect(screen.getByRole('navigation')).toBeInTheDocument();
