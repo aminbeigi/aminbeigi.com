@@ -5,7 +5,7 @@ import { MemoryRouter } from 'react-router-dom';
 import AppRoutes from '../src/AppRoutes';
 
 describe('Homepage Integration', () => {
-  it('renders the homepage without crashing and displays core content', async () => {
+  it('renders the homepage without crashing and displays core content', () => {
     render(
       <MemoryRouter initialEntries={['/']}>
         <AppRoutes />
@@ -41,8 +41,9 @@ describe('Homepage Integration', () => {
       screen.getByRole('heading', { name: /^blog$/i })
     ).toBeInTheDocument();
 
-    // Blog loads posts in useEffect; wait for async state so React act() warning is avoided
-    await screen.findByRole('link', { name: /all posts/i });
+    expect(
+      screen.getByRole('link', { name: /all posts/i })
+    ).toBeInTheDocument();
 
     // Check that page content is displayed (not showing error states)
     expect(screen.queryByText(/404/i)).not.toBeInTheDocument();
