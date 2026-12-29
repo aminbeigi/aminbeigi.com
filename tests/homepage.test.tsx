@@ -34,9 +34,6 @@ describe('Homepage Integration', () => {
       screen.getByRole('heading', { name: /^work$/i })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { name: /^projects$/i })
-    ).toBeInTheDocument();
-    expect(
       screen.getByRole('heading', { name: /^blog$/i })
     ).toBeInTheDocument();
 

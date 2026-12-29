@@ -8,6 +8,7 @@
   --color-primary-white: #e5e5e5;
   --color-text-grey: #9ca3af;
   --color-accent-purple: #8b5cf6;
+  --font-grotesk: 'Hanken Grotesk Variable', sans-serif;
 }
 
 @plugin "@tailwindcss/typography";
