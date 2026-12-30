@@ -25,7 +25,9 @@ export function useScrollOnNavigate() {
   useLayoutEffect(() => {
     const saved = positions.current;
     const position = isLinkClick ? 0 : saved.get(key);
-    if (position !== undefined) window.scrollTo(0, position);
+    if (position !== undefined) {
+      window.scrollTo(0, position);
+    }
 
     const savePosition = () => saved.set(key, window.scrollY);
     savePosition();

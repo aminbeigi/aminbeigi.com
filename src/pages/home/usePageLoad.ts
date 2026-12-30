@@ -37,7 +37,9 @@ function getNavigation() {
 
 function getPageLoad(firstPaint?: number): TPageLoad {
   const entry = getNavigation();
-  if (!entry) return { steps: PENDING_STEPS };
+  if (!entry) {
+    return { steps: PENDING_STEPS };
+  }
 
   const steps: TStep[] = [
     { name: 'Connect', end: entry.requestStart },
@@ -64,7 +66,9 @@ export function usePageLoad(): TPageLoad {
       }
       observer = new PerformanceObserver((list) => {
         const [paint] = list.getEntriesByName('first-contentful-paint');
-        if (paint) setPageLoad(getPageLoad(paint.startTime));
+        if (paint) {
+          setPageLoad(getPageLoad(paint.startTime));
+        }
       });
       observer.observe({ type: 'paint', buffered: true });
     };

@@ -16,7 +16,9 @@ function CopyButton() {
   const [status, setStatus] = useState<keyof typeof COPY_LABELS>('idle');
 
   useEffect(() => {
-    if (status === 'idle') return;
+    if (status === 'idle') {
+      return;
+    }
     const timer = setTimeout(() => setStatus('idle'), 2000);
     return () => clearTimeout(timer);
   }, [status]);
