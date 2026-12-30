@@ -42,15 +42,14 @@ describe('Blog Post Page', () => {
     expect(screen.queryByText(/404/i)).not.toBeInTheDocument();
   });
 
-  it('redirects an unknown blog post to the blog list', async () => {
+  it('shows the 404 page for an unknown blog post', () => {
     render(
       <MemoryRouter initialEntries={['/blog/does-not-exist']}>
         <AppRoutes />
       </MemoryRouter>
     );
 
-    expect(
-      await screen.findByRole('link', { name: 'My First Post' })
-    ).toHaveAttribute('href', '/blog/my-first-post');
+    expect(screen.getByRole('heading', { name: '404' })).toBeInTheDocument();
+    expect(screen.queryByRole('article')).not.toBeInTheDocument();
   });
 });
