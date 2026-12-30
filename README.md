@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/goose.png" height="200px" width="200px"/>
+  <img src="src/assets/goose.png" height="200px" width="200px"/>
   <br/>
   <h3 align="center">aminbeigi.com</h3>
 </p>
@@ -21,7 +21,7 @@ These instructions will get you a copy of the project up and running on your loc
 
 ## ️Requirements
 
-- Node.js (v20.19+)
+- Node.js (v24.12+)
 - npm (v11.6.2+)
 - Git - for version control and precommit hooks
 
@@ -74,7 +74,7 @@ npm run format:check
 
 ## Branch Naming
 
-Branch off `main` using `<type>/<short-description>`, in lowercase kebab-case:
+Branch off `dev` using `<type>/<short-description>`, in lowercase kebab-case:
 
 | Type       | Use for                              | Example                      |
 | ---------- | ------------------------------------ | ---------------------------- |
@@ -84,6 +84,13 @@ Branch off `main` using `<type>/<short-description>`, in lowercase kebab-case:
 | `refactor` | Code changes with no behavior change | `refactor/blog-loader`       |
 | `docs`     | README and other documentation       | `docs/setup-steps`           |
 | `chore`    | Dependencies, tooling, tests, and CI | `chore/update-packages`      |
+
+## Workflow
+
+1. Branch off `dev` and open a pull request into `dev`. CI runs the checks, but nothing deploys.
+2. To release, open a pull request from `dev` into `main` and merge it with a merge commit, not a squash. This deploys the site.
+
+For urgent fixes, branch off `main`, open a pull request into `main`, then merge `main` back into `dev`.
 
 ## Deployment
 
@@ -109,7 +116,7 @@ For local deploys and action development, see the [deploy-to-s3](https://github.
 ## Contributions
 
 Contributions are always welcome!  
-Just make a [pull request](../../pulls).
+Just make a [pull request](../../pulls) using this project's [PR template](.github/pull_request_template.md).
 
 ## Authors
 
