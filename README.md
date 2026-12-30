@@ -21,7 +21,7 @@ These instructions will get you a copy of the project up and running on your loc
 
 ## ️Requirements
 
-- Node.js (v20.19+)
+- Node.js (v24.12+)
 - npm (v11.6.2+)
 - Git - for version control and precommit hooks
 
