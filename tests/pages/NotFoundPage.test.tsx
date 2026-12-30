@@ -11,16 +11,17 @@ describe('Not Found Page', () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByText('404')).toBeInTheDocument();
-    expect(screen.getByText('Page Not Found')).toBeInTheDocument();
     expect(
-      screen.getByText(
-        "The page you're looking for doesn't exist or has been moved."
-      )
+      screen.getByRole('heading', { level: 1, name: 'Page not found' })
     ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /back to home/i })).toHaveAttribute(
+    expect(screen.getByText(/404/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Back to home' })).toHaveAttribute(
       'href',
       '/'
+    );
+    expect(screen.getByRole('link', { name: 'Read the blog' })).toHaveAttribute(
+      'href',
+      '/blog'
     );
 
     expect(screen.getByRole('navigation')).toBeInTheDocument();

@@ -49,7 +49,9 @@ describe('Blog Post Page', () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByRole('heading', { name: '404' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Page not found' })
+    ).toBeInTheDocument();
     expect(screen.queryByRole('article')).not.toBeInTheDocument();
   });
 });
