@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/goose.png" height="200px" width="200px"/>
+  <img src="src/assets/goose.png" height="200px" width="200px"/>
   <br/>
   <h3 align="center">aminbeigi.com</h3>
 </p>

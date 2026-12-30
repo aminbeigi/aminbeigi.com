@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import goose from '../../../assets/goose.png';
+import goose from '../../assets/goose.png';
 
 const LINK_CLASS_NAME =
   'underline decoration-white/25 underline-offset-4 hover:text-violet-400';

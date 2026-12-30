@@ -2,8 +2,8 @@ import { createHash } from 'node:crypto';
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import AppRoutes from '../src/AppRoutes';
-import pgpKey from '../src/assets/pgp_public_key.txt?raw';
+import AppRoutes from '../../src/AppRoutes';
+import pgpKey from '../../src/assets/pgp_public_key.txt?raw';
 
 function renderPage() {
   render(
