@@ -4,11 +4,11 @@ import typescript from 'highlight.js/lib/languages/typescript';
 import python from 'highlight.js/lib/languages/python';
 import 'highlight.js/styles/github-dark.css';
 import { useEffect } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { findPostBySlug, getReadingTime } from '../blog-utils';
+import NotFoundPage from './NotFoundPage';
 
 function BlogPostPage() {
-  const navigate = useNavigate();
   const { slug } = useParams<{ slug?: string }>();
 
   useEffect(() => {
@@ -19,19 +19,13 @@ function BlogPostPage() {
   const blogPost = slug ? findPostBySlug(slug) : null;
 
   useEffect(() => {
-    if (!slug || !blogPost) {
-      navigate('/blog', { replace: true });
-    }
-  }, [slug, blogPost, navigate]);
-
-  useEffect(() => {
     if (blogPost) {
       hljs.highlightAll();
     }
   }, [blogPost]);
 
   if (!blogPost) {
-    return null;
+    return <NotFoundPage />;
   }
 
   const readingTime = getReadingTime(blogPost.content);
