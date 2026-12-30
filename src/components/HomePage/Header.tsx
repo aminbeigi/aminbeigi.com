@@ -26,7 +26,8 @@ function Header() {
           Amin Beigi
         </h1>
         <p className="mt-3 text-2xl leading-tight font-medium text-violet-400 sm:text-[28px]">
-          Site Reliability Engineer at IAG
+          Site Reliability Engineer{' '}
+          <span className="text-primary-white">at</span> IAG
         </p>
         <p className="mt-3 flex items-center gap-2 text-lg text-text-grey">
           <FiMapPin aria-hidden />

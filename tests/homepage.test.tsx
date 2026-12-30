@@ -15,9 +15,9 @@ describe('Homepage Integration', () => {
     // Check the intro says who, what and where
     const name = screen.getByRole('heading', { level: 1, name: 'Amin Beigi' });
     const intro = within(name.closest('header')!);
-    expect(
-      intro.getByText('Site Reliability Engineer at IAG')
-    ).toBeInTheDocument();
+    expect(intro.getByText(/^Site Reliability Engineer/)).toHaveTextContent(
+      'Site Reliability Engineer at IAG'
+    );
     expect(intro.getByText('Sydney, Australia')).toBeInTheDocument();
 
     // Check the intro has contact links
