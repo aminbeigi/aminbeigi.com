@@ -4,11 +4,11 @@ import GooseFooter from './GooseFooter';
 
 function HomePage() {
   return (
-    <main className="space-y-12 text-primary-white">
+    <div className="space-y-12 text-primary-white">
       <Header />
       <Work />
       <GooseFooter />
-    </main>
+    </div>
   );
 }
 

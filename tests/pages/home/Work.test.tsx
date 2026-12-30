@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
-import Work from '../src/components/HomePage/Work';
+import Work from '../../../src/pages/home/Work';
 
 function renderOn(date: Date) {
   vi.setSystemTime(date);

@@ -1,4 +1,5 @@
-import { Link, useLocation } from 'react-router-dom';
+import { Link, Outlet, useLocation } from 'react-router-dom';
+import { useScrollOnNavigate } from './useScrollOnNavigate';
 
 function NavBar() {
   const { pathname } = useLocation();
@@ -32,4 +33,19 @@ function NavBar() {
   );
 }
 
-export default NavBar;
+function Layout() {
+  useScrollOnNavigate();
+
+  return (
+    <div className="bg-background-black min-h-screen">
+      <div className="max-w-5xl mx-auto px-8 pt-8 pb-8">
+        <NavBar />
+        <main className="pt-10">
+          <Outlet />
+        </main>
+      </div>
+    </div>
+  );
+}
+
+export default Layout;

@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { MemoryRouter } from 'react-router-dom';
-import AppRoutes from '../src/AppRoutes';
+import AppRoutes from '../../src/AppRoutes';
 
 const MOCK_BLOGS = [
   {
@@ -14,7 +14,7 @@ const MOCK_BLOGS = [
   },
 ];
 
-vi.mock('../src/blog-utils', () => ({
+vi.mock('../../src/blog-utils', () => ({
   getBlogPosts: () => MOCK_BLOGS,
   findPostBySlug: (slug: string) =>
     MOCK_BLOGS.find((p) => p.slug === slug) ?? null,

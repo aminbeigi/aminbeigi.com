@@ -5,7 +5,7 @@ import python from 'highlight.js/lib/languages/python';
 import 'highlight.js/styles/github-dark.css';
 import { useEffect } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { findPostBySlug, getReadingTime } from '../../blog-utils';
+import { findPostBySlug, getReadingTime } from '../blog-utils';
 
 function BlogPostPage() {
   const navigate = useNavigate();

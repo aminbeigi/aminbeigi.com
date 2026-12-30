@@ -1,10 +1,10 @@
 import { Routes, Route } from 'react-router-dom';
-import HomePage from './components/HomePage/HomePage';
-import BlogIndexPage from './components/BlogIndexPage/BlogIndexPage';
-import NotFoundPage from './components/NotFoundPage/NotFoundPage';
-import Layout from './components/Layout/Layout';
-import BlogPostPage from './components/BlogPostPage/BlogPostPage';
-import PgpPage from './components/PgpPage/PgpPage';
+import HomePage from './pages/home/HomePage';
+import BlogIndexPage from './pages/BlogIndexPage';
+import NotFoundPage from './pages/NotFoundPage';
+import Layout from './Layout';
+import BlogPostPage from './pages/BlogPostPage';
+import PgpPage from './pages/PgpPage';
 
 function AppRoutes() {
   return (

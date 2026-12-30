@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
-import { TBlogPost } from '../../types';
-import { getBlogPosts, getReadingTime } from '../../blog-utils';
+import { getBlogPosts, getReadingTime, type TBlogPost } from '../blog-utils';
 
 const EXCERPT_MAX_LENGTH = 150;
 
