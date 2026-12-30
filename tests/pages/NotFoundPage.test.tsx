@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { MemoryRouter } from 'react-router-dom';
-import AppRoutes from '../src/AppRoutes';
+import AppRoutes from '../../src/AppRoutes';
 
 describe('Not Found Page', () => {
   it('renders 404 page for an unknown route', () => {

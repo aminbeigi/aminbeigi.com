@@ -1,4 +1,10 @@
-import type { TBlogPost } from './types';
+export interface TBlogPost {
+  id: number;
+  title: string;
+  created_date: string;
+  content: string;
+  slug: string;
+}
 
 const WORDS_PER_MINUTE = 200;
 const MIN_READING_TIME = 1;

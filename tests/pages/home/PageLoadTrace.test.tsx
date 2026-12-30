@@ -35,7 +35,7 @@ async function renderHeader({ hidden = false } = {}) {
   vi.spyOn(document, 'hidden', 'get').mockReturnValue(hidden);
   vi.resetModules();
   const now = vi.spyOn(performance, 'now').mockReturnValue(150);
-  const { default: Header } = await import('../src/components/HomePage/Header');
+  const { default: Header } = await import('../../../src/pages/home/Header');
   now.mockRestore();
   render(<Header />);
   return within(screen.getByRole('region', { name: 'Your visit, traced' }));

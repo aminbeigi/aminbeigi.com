@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { FiCheck, FiCopy, FiDownload } from 'react-icons/fi';
-import pgpKey from '../../assets/pgp_public_key.txt?raw';
-import pgpKeyUrl from '../../assets/pgp_public_key.txt?url';
+import pgpKey from '../assets/pgp_public_key.txt?raw';
+import pgpKeyUrl from '../assets/pgp_public_key.txt?url';
 
 // From `gpg --show-keys --fingerprint`. Update it along with the key.
 const FINGERPRINT = '8DA0 0273 AB58 9E0B 0CAB 3A35 F86D D16E 6A99 917F';
