@@ -4,6 +4,11 @@ import '@testing-library/jest-dom';
 import { MemoryRouter } from 'react-router-dom';
 import AppRoutes from '../../src/AppRoutes';
 
+// Previews are at most 150 characters
+const LONGEST_PREVIEW = 'word '.repeat(29) + 'words';
+// Character 150 is in the middle of "shortened"
+const LONG_CONTENT = 'word '.repeat(28) + 'end, shortened from here';
+
 const MOCK_BLOGS = [
   {
     id: 0,
@@ -18,6 +23,20 @@ const MOCK_BLOGS = [
     created_date: '2024-02-01',
     content: 'Another post',
     slug: 'second-post',
+  },
+  {
+    id: 2,
+    title: 'Post That Just Fits',
+    created_date: '2024-03-01',
+    content: LONGEST_PREVIEW,
+    slug: 'post-that-just-fits',
+  },
+  {
+    id: 3,
+    title: 'Long Post',
+    created_date: '2024-04-01',
+    content: LONG_CONTENT,
+    slug: 'long-post',
   },
 ];
 
@@ -57,5 +76,16 @@ describe('Blog Index Page', () => {
     expect(screen.getByRole('navigation')).toBeInTheDocument();
 
     expect(screen.queryByText(/404/i)).not.toBeInTheDocument();
+  });
+
+  it('shortens long previews at the end of a word', () => {
+    render(
+      <MemoryRouter initialEntries={['/blog']}>
+        <AppRoutes />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByText(LONGEST_PREVIEW)).toBeInTheDocument();
+    expect(screen.getByText('word '.repeat(28) + 'end...')).toBeInTheDocument();
   });
 });
