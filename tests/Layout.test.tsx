@@ -30,6 +30,9 @@ describe('Navigation', () => {
     ['/blog', 'Blog'],
     ['/blog/not-a-post', 'Blog'],
     ['/pgp-key', 'PGP'],
+    // S3 adds a slash to the end when a page is opened directly
+    ['/blog/', 'Blog'],
+    ['/pgp-key/', 'PGP'],
   ])('marks the current page at %s', (path, label) => {
     const nav = renderAt(path);
 
