@@ -63,6 +63,7 @@ function formatDisplayDate(isoDate: string): string {
     month: 'short',
     day: '2-digit',
     year: 'numeric',
+    timeZone: 'UTC', // the date is read as midnight UTC
   });
 }
 

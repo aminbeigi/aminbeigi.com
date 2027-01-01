@@ -10,6 +10,7 @@ function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={<Layout />}>
+        {/* New pages also need adding to STATIC_PAGES in vite.config.ts */}
         <Route index element={<HomePage />} />
         <Route path="/blog" element={<BlogIndexPage />} />
         <Route path="/blog/:slug" element={<BlogPostPage />} />

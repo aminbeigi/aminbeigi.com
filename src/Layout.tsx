@@ -7,7 +7,11 @@ function NavBar() {
   const links = [
     { to: '/', label: 'Home', isActive: pathname === '/' },
     { to: '/blog', label: 'Blog', isActive: pathname.startsWith('/blog') },
-    { to: '/pgp-key', label: 'PGP', isActive: pathname === '/pgp-key' },
+    {
+      to: '/pgp-key',
+      label: 'PGP',
+      isActive: pathname.startsWith('/pgp-key'),
+    },
   ];
 
   return (

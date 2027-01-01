@@ -15,7 +15,7 @@ const PENDING_STEPS: TStep[] = [
   { name: 'Connect' },
   { name: 'Server response' },
   { name: 'Load scripts' },
-  { name: 'First paint' },
+  { name: 'Draw page' },
 ];
 
 // This line runs once the scripts have downloaded, before anything is drawn
@@ -47,7 +47,7 @@ function getPageLoad(firstPaint?: number): TPageLoad {
     { name: 'Load scripts', end: scriptsLoadedAt },
   ];
   if (firstPaint !== undefined) {
-    steps.push({ name: 'First paint', end: firstPaint });
+    steps.push({ name: 'Draw page', end: firstPaint });
   }
   return { steps, firstPaint };
 }

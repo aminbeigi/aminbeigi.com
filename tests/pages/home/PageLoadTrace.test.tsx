@@ -61,7 +61,7 @@ describe('Page load trace', () => {
       ['Connect', '20 ms', '0%', '10%'],
       ['Server response', '40 ms', '10%', '20%'],
       ['Load scripts', '90 ms', '30%', '45%'],
-      ['First paint', '50 ms', '75%', '25%'],
+      ['Draw page', '50 ms', '75%', '25%'],
     ];
     expect(steps).toHaveLength(expected.length);
     expected.forEach(([name, duration, marginLeft, width], index) => {
@@ -91,7 +91,7 @@ describe('Page load trace', () => {
     const trace = await renderHeader({ hidden: true });
 
     expect(await trace.findByText('150 ms')).toBeInTheDocument();
-    expect(trace.queryByText('First paint')).not.toBeInTheDocument();
+    expect(trace.queryByText('Draw page')).not.toBeInTheDocument();
     expect(screen.queryByText(/^Loaded in/)).not.toBeInTheDocument();
   });
 });
